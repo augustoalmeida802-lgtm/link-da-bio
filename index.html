@@ -8,7 +8,7 @@
   <style>
     :root {
       --bg: #080d14;
-      --card: rgba(13, 20, 35, 0.72);
+      --card: rgba(13, 20, 35, 0.76);
       --border: rgba(34, 225, 201, 0.18);
       --text: #eef6ff;
       --muted: #93a7c2;
@@ -75,7 +75,7 @@
 
     .card {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 24px;
@@ -184,6 +184,7 @@
     }
 
     .link-btn {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -195,6 +196,7 @@
       padding: 14px 16px;
       font-weight: 600;
       font-size: 0.96rem;
+      cursor: pointer;
       transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
@@ -247,6 +249,120 @@
     .link-btn.crypto .badge {
       background: rgba(34, 225, 201, 0.18);
       color: var(--accent);
+    }
+
+    /* Painel embutido de doação em cripto */
+    .crypto-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(8, 13, 20, 0.88);
+      border: 1px solid rgba(34, 225, 201, 0.28);
+      text-align: left;
+    }
+
+    .crypto-box.open {
+      display: block;
+    }
+
+    .crypto-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .crypto-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .net-tab {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .net-tab.active {
+      color: #061218;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .close-crypto {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .crypto-address {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 0.78rem;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+
+    .crypto-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 225, 201, 0.35);
+      background: rgba(34, 225, 201, 0.14);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .action-btn.secondary {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .crypto-frame-wrap {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: none;
+    }
+
+    .crypto-frame-wrap.open {
+      display: block;
+    }
+
+    .crypto-frame-wrap iframe {
+      width: 100%;
+      height: 360px;
+      border: 0;
+      background: #080d14;
+      display: block;
     }
 
     .footer {
@@ -353,11 +469,39 @@
         <span class="left">💸 Doação padrão (LivePix)</span>
         <span class="badge">PIX</span>
       </a>
-      <!-- Troque o href abaixo pelo link exato do seu site de doações em cripto -->
-      <a class="link-btn crypto" href="https://augustoalmeida802-lgtm.github.io/doa-o-via-cripto/" target="_blank" rel="noopener">
+
+      <button type="button" class="link-btn crypto" id="toggleCrypto" aria-expanded="false">
         <span class="left">⚡ Apoiar via Cripto</span>
         <span class="badge">BTC / LIQUID</span>
-      </a>
+      </button>
+    </div>
+
+    <div class="crypto-box" id="cryptoBox">
+      <div class="crypto-top">
+        <div class="crypto-tabs" role="tablist">
+          <button type="button" class="net-tab active" data-net="onchain">On-Chain</button>
+          <button type="button" class="net-tab" data-net="lightning">Lightning</button>
+          <button type="button" class="net-tab" data-net="usdt">USDT Liquid</button>
+          <button type="button" class="net-tab" data-net="depix">DEPIX</button>
+        </div>
+        <button type="button" class="close-crypto" id="closeCrypto">Fechar</button>
+      </div>
+
+      <div class="crypto-address" id="cryptoAddress">COLE_SEU_ENDERECO_BTC_ONCHAIN</div>
+
+      <div class="crypto-actions">
+        <button type="button" class="action-btn" id="copyCrypto">Copiar endereço</button>
+        <button type="button" class="action-btn secondary" id="toggleSiteEmbed">Abrir site embutido</button>
+      </div>
+
+      <div class="crypto-frame-wrap" id="cryptoFrameWrap">
+        <iframe
+          id="cryptoFrame"
+          data-src="COLE_AQUI_O_LINK_DO_SITE_DE_CRIPTO"
+          loading="lazy"
+          title="Site de doações em cripto"
+        ></iframe>
+      </div>
     </div>
 
     <div class="footer">Feito no GitHub Pages • @augusto_almeida</div>
@@ -374,6 +518,69 @@
       if (avatarImg.src !== fallbackAvatar) avatarImg.src = fallbackAvatar;
     });
 
+    // Painel de cripto embutido
+    const addresses = {
+      onchain: "COLE_SEU_ENDERECO_BTC_ONCHAIN",
+      lightning: "COLE_SEU_ENDERECO_LIGHTNING_OU_LNURL",
+      usdt: "COLE_SEU_ENDERECO_USDT_LIQUID",
+      depix: "COLE_SEU_ENDERECO_DEPIX_LIQUID"
+    };
+
+    const toggleCrypto = document.getElementById("toggleCrypto");
+    const closeCrypto = document.getElementById("closeCrypto");
+    const cryptoBox = document.getElementById("cryptoBox");
+    const cryptoAddress = document.getElementById("cryptoAddress");
+    const copyCrypto = document.getElementById("copyCrypto");
+    const toggleSiteEmbed = document.getElementById("toggleSiteEmbed");
+    const cryptoFrameWrap = document.getElementById("cryptoFrameWrap");
+    const cryptoFrame = document.getElementById("cryptoFrame");
+    const netTabs = document.querySelectorAll(".net-tab");
+
+    let currentNet = "onchain";
+
+    toggleCrypto.addEventListener("click", () => {
+      const willOpen = !cryptoBox.classList.contains("open");
+      cryptoBox.classList.toggle("open", willOpen);
+      toggleCrypto.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    closeCrypto.addEventListener("click", () => {
+      cryptoBox.classList.remove("open");
+      toggleCrypto.setAttribute("aria-expanded", "false");
+    });
+
+    netTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        netTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentNet = tab.dataset.net;
+        cryptoAddress.textContent = addresses[currentNet];
+        copyCrypto.textContent = "Copiar endereço";
+      });
+    });
+
+    copyCrypto.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(addresses[currentNet]);
+        copyCrypto.textContent = "Copiado!";
+      } catch {
+        copyCrypto.textContent = "Selecione e copie";
+      }
+    });
+
+    toggleSiteEmbed.addEventListener("click", () => {
+      const willOpen = !cryptoFrameWrap.classList.contains("open");
+      if (willOpen && !cryptoFrame.src) {
+        const targetUrl = cryptoFrame.dataset.src;
+        if (targetUrl && !targetUrl.startsWith("COLE_AQUI_")) {
+          cryptoFrame.src = targetUrl;
+        }
+      }
+      cryptoFrameWrap.classList.toggle("open", willOpen);
+      toggleSiteEmbed.textContent = willOpen ? "Esconder site" : "Abrir site embutido";
+    });
+
+    // Cubo do Geometry Dash
     const cube = document.getElementById("gdCube");
     let x = -40;
     let y = 0;
