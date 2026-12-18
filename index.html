@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otaku Nostálgico | @augusto_almeida</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000'%3E%3Ccircle cx='1000' cy='1000' r='1000' fill='%230d1437'/%3E%3Cpath d='M930.3 828.5c47.5-284.6 351.6-246.9 387.8-241.3 37.7 11.4 74.5-26 53.2-62.1-83.8-143.2-250.7-236.6-377.5-243.2 31.5-24.9 137.2-38.6 249.3-34 39.5 1.4 56.1-50.5 22.6-71.7-2.8-1.8-5.7-3.8-9.8-5.2-153.2-47.1-317.6-51.4-474.1-10.3-116 30.1-228.1 84.8-327.5 165.4-41.5 34-79.7 70.8-113.1 109.8-249.3 289.8-280 715.9-67.4 1039.5 4.3 6.6 8.5 12.8 12.8 19.4 3.8 4.8 5.2 7.1 6.6 8.9 9.8 14.6 20.8 28.8 32 42.9 12.3 15.1 25.4 29.7 38.6 43.8 3.2 3.8 6.6 7.1 10.3 10.8 12.3 12.8 24.9 25.4 38.1 37.2.9.9 2.3 1.8 3.2 3.2 14.2 12.8 28.8 24.9 43.4 36.8 3.2 2.8 7.1 5.7 10.8 8.5 13.7 10.3 27.4 20.3 41.1 30.1 1.8.9 3.2 2.3 5.2 3.8 15.5 10.3 31.5 20.8 48 30.1 3.2 1.8 6.6 3.8 9.4 5.7 15.1 8.5 30.1 16.5 45.2 24 1.8.9 3.2 1.8 5.2 2.3 17.4 8.5 34.9 16 52.8 23.1 2.3.9 4.8 1.8 7.1 2.8 16.9 6.6 34 12.8 50.9 17.8 1.4 0 2.8.9 3.8 1.4 18.9 6.2 37.7 11.4 57.1 16 .9 0 1.8 0 2.3.5 18.9 4.8 37.7 8.5 57.1 11.8h2.3c40 6.6 80.1 10.3 120.6 11.8h.9c199.4 5.2 401-57.5 568.4-192.7 102.3-82.9 180.9-183.8 234.7-295 2.8-6.2 6.2-12.8 8.9-18.9 15.5-34.5 29.2-70.1 40-106-523.2 197-959.5-71.2-900.2-426.5l-.5-.9.2.5Z' fill='%2314909c'/%3E%3Cpath d='M623.9 915.7c101.8-137.2 148.9-113.1 158.7-155.5 13.2-58-198.4-108.4-363.3 18.3 229-286.6 585.8-352.6 889.7-195 40.5 21.2 85.8-19.4 62.6-58.5-83.8-143.2-250.7-236.6-377.5-243.2 31.5-24.9 137.2-38.6 249.3-34 39.5 1.4 56.1-50.5 22.6-71.7-2.8-1.8-5.7-3.8-9.8-5.2-153.2-47.1-317.6-51.4-474.1-10.3-116 30.1-228.1 84.8-327.5 165.4-41.5 34-79.7 70.8-113.1 109.8-249.3 289.8-280 715.9-67.4 1039.5 4.3 6.6 8.5 12.8 12.8 19.4 3.8 4.8 5.2 7.1 6.6 8.9 9.8 14.6 20.8 28.8 32 42.9 222 274.3 576.4 377.5 896.3 293.2-818.2-121.1-693.3-795.6-598.1-923.7v-.5.2Z' fill='%2322e1c9'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #080d14;
+      --card: rgba(13, 20, 35, 0.72);
+      --border: rgba(34, 225, 201, 0.18);
+      --text: #eef6ff;
+      --muted: #93a7c2;
+      --accent: #22e1c9;
+      --youtube: #ff4444;
+      --livepix: #00d26a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(34, 225, 201, 0.12), transparent 38%),
+        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.14), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 16px 86px;
+      overflow-x: hidden;
+    }
+
+    /* Barra superior RGB animada */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(
+        90deg,
+        #ff004c,
+        #ff8a00,
+        #ffe600,
+        #00ff88,
+        #00d4ff,
+        #7a5cff,
+        #ff00c8,
+        #ff004c
+      );
+      background-size: 300% 100%;
+      animation: rgbBarMove 5s linear infinite;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.35);
+      z-index: 50;
+    }
+
+    @keyframes rgbBarMove {
+      0% {
+        background-position: 0% 50%;
+        filter: hue-rotate(0deg);
+      }
+      100% {
+        background-position: 300% 50%;
+        filter: hue-rotate(360deg);
+      }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .avatar {
+      width: 98px;
+      height: 98px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #ff004c, #00ff88, #00d4ff, #ff00c8);
+      box-shadow: 0 0 28px rgba(34, 225, 201, 0.25);
+      animation: rgbHue 6s linear infinite;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0d1437;
+      display: block;
+    }
+
+    @keyframes rgbHue {
+      from { filter: hue-rotate(0deg); }
+      to { filter: hue-rotate(360deg); }
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .handle {
+      color: var(--accent);
+      font-size: 0.92rem;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      margin: 12px auto 18px;
+      max-width: 340px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: rgba(34, 225, 201, 0.12);
+    }
+
+    .social-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin: 14px 0 10px;
+      text-align: left;
+      padding-left: 4px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: rgba(34, 225, 201, 0.1);
+    }
+
+    .link-btn .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .link-btn.youtube {
+      border-color: rgba(255, 68, 68, 0.35);
+      background: rgba(255, 68, 68, 0.08);
+    }
+    .link-btn.youtube:hover {
+      border-color: var(--youtube);
+      background: rgba(255, 68, 68, 0.16);
+    }
+    .link-btn.youtube .badge {
+      background: rgba(255, 68, 68, 0.22);
+      color: #ff9c9c;
+    }
+
+    .link-btn.livepix {
+      border-color: rgba(0, 210, 106, 0.32);
+      background: rgba(0, 210, 106, 0.07);
+    }
+    .link-btn.livepix:hover {
+      border-color: var(--livepix);
+      background: rgba(0, 210, 106, 0.14);
+    }
+    .link-btn.livepix .badge {
+      background: rgba(0, 210, 106, 0.2);
+      color: #7ef7b4;
+    }
+
+    .link-btn.crypto .badge {
+      background: rgba(34, 225, 201, 0.18);
+      color: var(--accent);
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
+    .gd-ground {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .gd-cube {
+      position: fixed;
+      bottom: 2px;
+      left: -40px;
+      width: 28px;
+      height: 28px;
+      background: #0d1437;
+      border: 2px solid var(--accent);
+      border-radius: 5px;
+      box-shadow: 0 0 14px rgba(34, 225, 201, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 40;
+      transform: rotate(0deg);
+    }
+
+    .gd-cube::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--accent);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <main class="card">
+    <div class="avatar">
+      <img
+        id="channelAvatar"
+        src="https://yt3.ggpht.com/Q0yB0LJ56Vq3MY915gj9VNwtCcivTo5G7dX2iuipvMwqIRiOYEy5nRk5LNTY1H1JJAlmLRwq=s600-c-k-c0x00ffffff-no-rj-rp-mo"
+        alt="Otaku Nostálgico"
+        referrerpolicy="no-referrer"
+      />
+    </div>
+
+    <h1>Otaku Nostálgico</h1>
+    <div class="handle">@augusto_almeida</div>
+    <p class="bio">
+      meu site Oficial 100% seguro :D<br />
+      É sério, eu não sou golpista kkkkkkk
+    </p>
+
+    <div class="socials">
+      <a class="social-btn" href="https://www.instagram.com/augusto_almeida999" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10zm-5 3.5A4.5 4.5 0 1016.5 12 4.5 4.5 0 0012 7.5zm0 2A2.5 2.5 0 119.5 12 2.5 2.5 0 0112 9.5zM17.25 6a1.05 1.05 0 100 2.1 1.05 1.05 0 000-2.1z"/></svg>
+      </a>
+      <a class="social-btn" href="https://youtube.com/@augusto_almeida" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M21.58 7.19a2.75 2.75 0 00-1.94-1.95C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.44a2.75 2.75 0 00-1.94 1.95A28.7 28.7 0 002 12a28.7 28.7 0 00.42 4.81 2.75 2.75 0 001.94 1.95c1.71.44 7.64.44 7.64.44s5.93 0 7.64-.44a2.75 2.75 0 001.94-1.95A28.7 28.7 0 0022 12a28.7 28.7 0 00-.42-4.81zM10 15.2V8.8l5.2 3.2-5.2 3.2z"/></svg>
+      </a>
+      <a class="social-btn" href="https://x.com/otaku_augusto1" target="_blank" rel="noopener" aria-label="X / Twitter" title="X / Twitter">
+        <svg viewBox="0 0 24 24"><path d="M18.9 2h3.5l-7.64 8.73L23.75 22h-7.03l-5.51-7.2L4.9 22H1.4l8.17-9.34L.95 2h7.2l4.98 6.58L18.9 2zm-1.23 18h1.94L7.12 3.9H5.04L17.67 20z"/></svg>
+      </a>
+      <a class="social-btn" href="https://www.tiktok.com/@augustootaku37" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+        <svg viewBox="0 0 24 24"><path d="M16.5 2h-3.1v13.2a2.9 2.9 0 11-2.1-2.79V9.2a6.1 6.1 0 105.2 6.03V8.7a7.8 7.8 0 004.5 1.43V7.05A4.6 4.6 0 0116.5 2z"/></svg>
+      </a>
+      <a class="social-btn" href="https://discord.com/invite/zd4dz4vySf" target="_blank" rel="noopener" aria-label="Discord" title="Discord">
+        <svg viewBox="0 0 24 24"><path d="M19.27 5.33A17.9 17.9 0 0014.88 4c-.19.34-.41.8-.56 1.16a16.6 16.6 0 00-4.64 0A12 12 0 009.12 4a17.8 17.8 0 00-4.4 1.33C1.94 9.52 1.18 13.6 1.56 17.63a18 18 0 005.38 2.71c.43-.59.82-1.22 1.15-1.88-.63-.24-1.24-.53-1.81-.87.15-.11.3-.23.44-.35 3.49 1.62 7.28 1.62 10.73 0 .14.12.29.24.44.35-.57.34-1.18.63-1.81.87.33.66.72 1.29 1.15 1.88a17.9 17.9 0 005.38-2.71c.45-4.67-.77-8.71-3.34-12.3zM8.52 15.14c-1.06 0-1.93-.97-1.93-2.16s.85-2.17 1.93-2.17 1.95.98 1.93 2.17c0 1.19-.85 2.16-1.93 2.16zm6.96 0c-1.06 0-1.93-.97-1.93-2.16s.85-2.17 1.93-2.17 1.95.98 1.93 2.17c0 1.19-.85 2.16-1.93 2.16z"/></svg>
+      </a>
+      <a class="social-btn" href="https://www.twitch.tv/augustoalmeida6" target="_blank" rel="noopener" aria-label="Twitch" title="Twitch">
+        <svg viewBox="0 0 24 24"><path d="M4.27 2L2.5 6.53v13.2h4.78V22h2.7l2.27-2.27h3.48L21.5 14V2H4.27zm15.23 11.15l-3.03 3.03H11.6l-2.27 2.27v-2.27H5.5V4h14v9.15zM15.5 7.5h2v5h-2v-5zm-4.5 0h2v5h-2v-5z"/></svg>
+      </a>
+    </div>
+
+    <div class="section-label">Conteúdo</div>
+    <div class="links">
+      <a class="link-btn youtube" href="https://youtube.com/@augusto_almeida/streams" target="_blank" rel="noopener">
+        <span class="left">▶️ Lives no YouTube</span>
+        <span class="badge">LIVE</span>
+      </a>
+      <a class="link-btn" href="https://www.twitch.tv/augustoalmeida6" target="_blank" rel="noopener">
+        <span class="left">🎮 Canal na Twitch</span>
+        <span style="color: var(--muted);">↗</span>
+      </a>
+    </div>
+
+    <div class="section-label">Me apoie (opcional)</div>
+    <div class="links">
+      <a class="link-btn livepix" href="https://livepix.gg/augustogamer" target="_blank" rel="noopener">
+        <span class="left">💸 Doação padrão (LivePix)</span>
+        <span class="badge">PIX</span>
+      </a>
+      <!-- Troque o href abaixo pelo link exato do seu site de doações em cripto -->
+      <a class="link-btn crypto" href="COLE_AQUI_O_LINK_DO_SITE_DE_CRIPTO" target="_blank" rel="noopener">
+        <span class="left">⚡ Apoiar via Cripto</span>
+        <span class="badge">BTC / LIQUID</span>
+      </a>
+    </div>
+
+    <div class="footer">Feito no GitHub Pages • @augusto_almeida</div>
+  </main>
+
+  <div class="gd-ground"></div>
+  <div class="gd-cube" id="gdCube"></div>
+
+  <script>
+    const avatarImg = document.getElementById("channelAvatar");
+    const fallbackAvatar =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%230d1437'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='52'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E";
+    avatarImg.addEventListener("error", () => {
+      if (avatarImg.src !== fallbackAvatar) avatarImg.src = fallbackAvatar;
+    });
+
+    const cube = document.getElementById("gdCube");
+    let x = -40;
+    let y = 0;
+    let vy = 0;
+    let rot = 0;
+    let jumping = false;
+    let mouseX = -9999;
+    let mouseY = -9999;
+
+    window.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animate() {
+      x += 2.2;
+      if (x > window.innerWidth + 40) x = -40;
+
+      const distX = Math.abs(mouseX - (x + 14));
+      const distY = window.innerHeight - mouseY;
+      if (!jumping && distX < 55 && distY < 90) {
+        vy = 10.5;
+        jumping = true;
+      }
+
+      if (jumping) {
+        y += vy;
+        vy -= 0.65;
+        rot += 7.5;
+        if (y <= 0) {
+          y = 0;
+          vy = 0;
+          jumping = false;
+          rot = Math.round(rot / 90) * 90;
+        }
+      }
+
+      cube.style.left = `${x}px`;
+      cube.style.bottom = `${2 + y}px`;
+      cube.style.transform = `rotate(${rot}deg)`;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
